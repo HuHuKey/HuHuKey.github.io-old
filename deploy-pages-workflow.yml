@@ -1,4 +1,3 @@
-# Move this file to `.github/workflows/pages.yml` after merging to enable automatic GitHub Pages deployment
 name: Deploy Hexo Butterfly to GitHub Pages
 
 on:
@@ -27,7 +26,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: npm
 
       - name: Install dependencies
         run: npm install
