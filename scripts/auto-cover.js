@@ -3,7 +3,8 @@
 /**
  * Auto Cover Plugin for Hexo Butterfly
  * - If a post contains an image in Markdown/HTML, use the first image as its cover.
- * - Otherwise, automatically generate a clean editorial typography title cover SVG.
+ * - Otherwise, automatically generate a center-safe 4:3 editorial typography title cover SVG
+ *   so text is never cropped under object-fit: cover across cards, thumbnails, or banners.
  */
 
 const PALETTES = [
@@ -61,39 +62,37 @@ function extractFirstImage(content) {
 
 function buildTitleCoverSvg(title, category, dateStr) {
   const palette = PALETTES[hashString(title + category) % PALETTES.length];
-  const lines = wrapTitle(title, 20);
-  const fontSize = lines.length >= 3 ? 46 : (lines.length === 2 ? 54 : 60);
-  const lineHeight = Math.round(fontSize * 1.38);
-  const startY = 350 - ((lines.length - 1) * lineHeight) / 2;
+  const lines = wrapTitle(title, 15);
+  const fontSize = lines.length >= 3 ? 34 : (lines.length === 2 ? 40 : 44);
+  const lineHeight = Math.round(fontSize * 1.42);
+  const startY = 308 - ((lines.length - 1) * lineHeight) / 2;
 
   const tspans = lines
-    .map((line, i) => `<text x="96" y="${Math.round(startY + i * lineHeight)}" fill="#F8FAFC" font-family="'Noto Serif SC','PingFang SC','Microsoft YaHei',Georgia,serif" font-size="${fontSize}" font-weight="600" letter-spacing="0.5">${escapeXml(line)}</text>`)
+    .map((line, i) => `<text x="400" y="${Math.round(startY + i * lineHeight)}" text-anchor="middle" fill="#F8FAFC" font-family="'Noto Serif SC','PingFang SC','Microsoft YaHei',Georgia,serif" font-size="${fontSize}" font-weight="600" letter-spacing="0.5">${escapeXml(line)}</text>`)
     .join('\n  ');
 
-  const catText = escapeXml(category || 'TECHNICAL NOTE');
+  const catText = escapeXml(category || '技术笔记');
   const dateText = escapeXml(dateStr || '');
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" preserveAspectRatio="xMidYMid slice">
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice">
   <defs>
     <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="${palette.bg1}"/>
       <stop offset="100%" stop-color="${palette.bg2}"/>
     </linearGradient>
-    <radialGradient id="glow" cx="85%" cy="18%" r="55%">
+    <radialGradient id="glow" cx="50%" cy="28%" r="55%">
       <stop offset="0%" stop-color="${palette.accent}" stop-opacity="0.18"/>
       <stop offset="100%" stop-color="${palette.accent}" stop-opacity="0"/>
     </radialGradient>
   </defs>
-  <rect width="1200" height="675" fill="url(#bg)"/>
-  <rect width="1200" height="675" fill="url(#glow)"/>
-  <rect x="44" y="44" width="1112" height="587" rx="18" fill="none" stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="1.5"/>
-  <line x1="96" y1="154" x2="1104" y2="154" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
-  <rect x="96" y="88" width="6" height="30" rx="3" fill="${palette.accent}"/>
-  <text x="116" y="109" fill="${palette.accent}" font-family="'Inter','PingFang SC',sans-serif" font-size="20" font-weight="500" letter-spacing="1.5">${catText}</text>
-  <text x="1104" y="109" text-anchor="end" fill="${palette.sub}" font-family="'JetBrains Mono',monospace" font-size="18">${dateText}</text>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <rect width="800" height="600" fill="url(#glow)"/>
+  <rect x="64" y="64" width="672" height="472" rx="16" fill="none" stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="1.5"/>
+  <text x="400" y="168" text-anchor="middle" fill="${palette.accent}" font-family="'Inter','PingFang SC',sans-serif" font-size="16" font-weight="500" letter-spacing="2.5">${catText}</text>
+  <line x1="364" y1="194" x2="436" y2="194" stroke="${palette.accent}" stroke-opacity="0.55" stroke-width="1.5"/>
   ${tspans}
-  <line x1="96" y1="548" x2="216" y2="548" stroke="${palette.accent}" stroke-width="3" stroke-linecap="round"/>
-  <text x="1104" y="555" text-anchor="end" fill="${palette.sub}" fill-opacity="0.72" font-family="'JetBrains Mono',monospace" font-size="16" letter-spacing="1">HuHuKey's Blog</text>
+  <line x1="364" y1="422" x2="436" y2="422" stroke="${palette.accent}" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="400" y="458" text-anchor="middle" fill="${palette.sub}" fill-opacity="0.85" font-family="'JetBrains Mono',monospace" font-size="14" letter-spacing="1">${dateText}  ·  HuHuKey's Blog</text>
 </svg>`;
 }
 
