@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bg-m" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#091526"/>
+      <stop offset="55%" stop-color="#112744"/>
+      <stop offset="100%" stop-color="#0B192E"/>
+    </linearGradient>
+    <radialGradient id="glow-c" cx="72%" cy="32%" r="48%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-a" cx="26%" cy="74%" r="44%">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="curve-m" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="50%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#818CF8"/>
+    </linearGradient>
+    <pattern id="grid-m" width="60" height="60" patternUnits="userSpaceOnUse">
+      <path d="M 60 0 L 0 0 0 60" fill="none" stroke="#93C5FD" stroke-opacity="0.07" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg-m)"/>
+  <rect width="1200" height="675" fill="url(#grid-m)"/>
+  <rect width="1200" height="675" fill="url(#glow-c)"/>
+  <rect width="1200" height="675" fill="url(#glow-a)"/>
+  <g fill="none" stroke="#38BDF8" stroke-opacity="0.26" stroke-width="1.5">
+    <path d="M80,520 Q340,360 600,440 T1120,260"/>
+    <path d="M80,480 Q340,310 600,400 T1120,220" stroke-opacity="0.36"/>
+    <path d="M80,440 Q340,260 600,360 T1120,180" stroke-opacity="0.48"/>
+    <path d="M80,400 Q340,210 600,320 T1120,140" stroke-opacity="0.28"/>
+    <path d="M80,560 Q340,410 600,480 T1120,300" stroke-opacity="0.18"/>
+  </g>
+  <g fill="#38BDF8" fill-opacity="0.16" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="1">
+    <rect x="200" y="390" width="28" height="160" rx="6"/>
+    <rect x="280" y="340" width="28" height="210" rx="6"/>
+    <rect x="360" y="295" width="28" height="255" rx="6"/>
+    <rect x="440" y="330" width="28" height="220" rx="6"/>
+    <rect x="520" y="275" width="28" height="275" rx="6"/>
+    <rect x="600" y="240" width="28" height="310" rx="6" fill="#F59E0B" fill-opacity="0.25" stroke="#F59E0B"/>
+    <rect x="680" y="210" width="28" height="340" rx="6"/>
+    <rect x="760" y="185" width="28" height="365" rx="6"/>
+    <rect x="840" y="155" width="28" height="395" rx="6"/>
+    <rect x="920" y="130" width="28" height="420" rx="6" fill="#818CF8" fill-opacity="0.28" stroke="#818CF8"/>
+  </g>
+  <path d="M140,470 C280,410 380,300 540,285 C700,270 810,195 1040,120" fill="none" stroke="url(#curve-m)" stroke-width="4" stroke-linecap="round"/>
+  <g fill="#FDE68A">
+    <circle cx="214" cy="436" r="5"/><circle cx="374" cy="340" r="5"/>
+    <circle cx="614" cy="268" r="7" stroke="#F59E0B" stroke-width="3" fill="#091526"/>
+    <circle cx="854" cy="182" r="5"/><circle cx="1040" cy="120" r="6"/>
+  </g>
+  <g transform="translate(72, 68)">
+    <rect width="210" height="34" rx="17" fill="#38BDF8" fill-opacity="0.14" stroke="#38BDF8" stroke-opacity="0.4"/>
+    <text x="105" y="22" text-anchor="middle" fill="#BAE6FD" font-family="monospace" font-size="13" letter-spacing="2">MATH MODELING</text>
+  </g>
+</svg>
