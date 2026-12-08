@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="sky" cx="50%" cy="38%" r="72%">
+      <stop offset="0%" stop-color="#1A1D36"/>
+      <stop offset="55%" stop-color="#101324"/>
+      <stop offset="100%" stop-color="#090B14"/>
+    </radialGradient>
+    <radialGradient id="glowViolet" cx="25%" cy="68%" r="42%">
+      <stop offset="0%" stop-color="#7C5CFF" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#7C5CFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowGold" cx="78%" cy="62%" r="40%">
+      <stop offset="0%" stop-color="#E5C07B" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#E5C07B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="waveViolet" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.85"/>
+      <stop offset="50%" stop-color="#C4B5FD" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#E5C07B" stop-opacity="0.9"/>
+    </linearGradient>
+    <linearGradient id="waveGold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#E5C07B" stop-opacity="0.8"/>
+      <stop offset="50%" stop-color="#A78BFA" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#F6D59B" stop-opacity="0.9"/>
+    </linearGradient>
+    <pattern id="grid" width="96" height="96" patternUnits="userSpaceOnUse">
+      <path d="M 96 0 L 0 0 0 96" fill="none" stroke="#FFFFFF" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#sky)"/>
+  <rect width="1920" height="1080" fill="url(#grid)"/>
+  <rect width="1920" height="1080" fill="url(#glowViolet)"/>
+  <rect width="1920" height="1080" fill="url(#glowGold)"/>
+  <g stroke="#C4B5FD" stroke-opacity="0.22" stroke-width="1">
+    <path d="M188 192h8M192 188v8M572 192h8M576 188v8M1340 192h8M1344 188v8M1724 192h8M1728 188v8"/>
+    <path d="M380 384h8M384 380v8M1532 384h8M1536 380v8"/>
+  </g>
+  <g stroke="#E5C07B" stroke-opacity="0.22" stroke-width="1.2" fill="none">
+    <polyline points="120,560 280,470 430,590 610,510 780,680 990,640 1190,580 1410,490 1620,420 1810,330"/>
+    <polyline points="280,470 480,440 610,510"/>
+    <polyline points="1410,490 1560,550 1750,380"/>
+  </g>
+  <g fill="#F6D59B" fill-opacity="0.85">
+    <circle cx="120" cy="560" r="3.5"/><circle cx="280" cy="470" r="4.5"/>
+    <circle cx="430" cy="590" r="3"/><circle cx="610" cy="510" r="4"/>
+    <circle cx="990" cy="640" r="3"/><circle cx="1410" cy="490" r="4"/>
+    <circle cx="1620" cy="420" r="4.5"/><circle cx="1810" cy="330" r="3.5"/>
+  </g>
+  <g fill="none" stroke="url(#waveViolet)" stroke-width="1.6" stroke-opacity="0.65">
+    <path d="M-40,680 C240,510 460,820 780,690 C1080,570 1320,760 1580,540 C1720,420 1840,390 1960,340"/>
+    <path d="M-40,705 C240,535 460,845 780,715 C1080,595 1320,785 1580,565 C1720,445 1840,415 1960,365" stroke-opacity="0.52"/>
+    <path d="M-40,730 C240,560 460,870 780,740 C1080,620 1320,810 1580,590 C1720,470 1840,440 1960,390" stroke-opacity="0.42"/>
+    <path d="M-40,755 C240,585 460,895 780,765 C1080,645 1320,835 1580,615 C1720,495 1840,465 1960,415" stroke-opacity="0.32"/>
+    <path d="M-40,780 C240,610 460,920 780,790 C1080,670 1320,860 1580,640 C1720,520 1840,490 1960,440" stroke-opacity="0.24"/>
+  </g>
+  <g fill="none" stroke="url(#waveGold)" stroke-width="1.8" stroke-opacity="0.72">
+    <path d="M-40,640 C260,790 520,560 840,740 C1140,910 1420,620 1660,520 C1790,465 1880,445 1960,410"/>
+    <path d="M-40,662 C260,812 520,582 840,762 C1140,932 1420,642 1660,542 C1790,487 1880,467 1960,432" stroke-opacity="0.5"/>
+    <path d="M-40,684 C260,834 520,604 840,784 C1140,954 1420,664 1660,564 C1790,509 1880,489 1960,454" stroke-opacity="0.34"/>
+    <path d="M-40,706 C260,856 520,626 840,806 C1140,976 1420,686 1660,586 C1790,531 1880,511 1960,476" stroke-opacity="0.22"/>
+  </g>
+</svg>
