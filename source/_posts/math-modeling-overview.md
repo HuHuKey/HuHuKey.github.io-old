@@ -6,6 +6,8 @@ categories:
 tags:
   - 模型汇总及应用范围
   - 数学建模
+cover: /img/cover-modeling.svg
+top_img: /img/cover-modeling.svg
 description: 系统汇总预测模型（CNN 神经网络、灰色预测等）与常见数学建模算法的适用范围和特点。
 ---
 

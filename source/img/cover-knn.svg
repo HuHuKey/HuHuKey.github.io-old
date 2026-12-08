@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bg-k" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#170B24"/>
+      <stop offset="55%" stop-color="#27143D"/>
+      <stop offset="100%" stop-color="#120A1E"/>
+    </linearGradient>
+    <radialGradient id="glow-k1" cx="50%" cy="52%" r="44%">
+      <stop offset="0%" stop-color="#C084FC" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#C084FC" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-k2" cx="80%" cy="24%" r="36%">
+      <stop offset="0%" stop-color="#FB7185" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#FB7185" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg-k)"/>
+  <rect width="1200" height="675" fill="url(#glow-k1)"/>
+  <rect width="1200" height="675" fill="url(#glow-k2)"/>
+  <path d="M180,675 C420,480 620,380 860,210 C980,125 1080,60 1180,0" fill="none" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="2" stroke-dasharray="8 8"/>
+  <g fill="none" stroke="#C084FC">
+    <circle cx="600" cy="350" r="85" stroke-opacity="0.65" stroke-width="2" stroke-dasharray="6 5"/>
+    <circle cx="600" cy="350" r="165" stroke-opacity="0.42" stroke-width="1.6"/>
+    <circle cx="600" cy="350" r="255" stroke-opacity="0.22" stroke-width="1.2"/>
+    <circle cx="600" cy="350" r="350" stroke-opacity="0.10" stroke-width="1"/>
+  </g>
+  <g stroke="#E9D5FF" stroke-opacity="0.55" stroke-width="1.8">
+    <line x1="600" y1="350" x2="530" y2="290"/>
+    <line x1="600" y1="350" x2="665" y2="295"/>
+    <line x1="600" y1="350" x2="545" y2="415"/>
+    <line x1="600" y1="350" x2="690" y2="385"/>
+    <line x1="600" y1="350" x2="615" y2="225"/>
+  </g>
+  <g fill="#34D399">
+    <circle cx="530" cy="290" r="10"/><circle cx="545" cy="415" r="10"/>
+    <circle cx="615" cy="225" r="9"/><circle cx="430" cy="250" r="8" opacity="0.7"/>
+    <circle cx="380" cy="355" r="9" opacity="0.65"/><circle cx="460" cy="480" r="7" opacity="0.55"/>
+    <circle cx="300" cy="200" r="7" opacity="0.45"/><circle cx="240" cy="420" r="8" opacity="0.4"/>
+  </g>
+  <g fill="#FB7185">
+    <circle cx="665" cy="295" r="10"/><circle cx="690" cy="385" r="10"/>
+    <circle cx="790" cy="430" r="9" opacity="0.75"/><circle cx="840" cy="330" r="8" opacity="0.65"/>
+    <circle cx="760" cy="520" r="8" opacity="0.55"/><circle cx="940" cy="460" r="9" opacity="0.45"/>
+    <circle cx="910" cy="250" r="7" opacity="0.5"/><circle cx="1020" cy="350" r="7" opacity="0.35"/>
+  </g>
+  <circle cx="600" cy="350" r="18" fill="#FDE047" fill-opacity="0.22"/>
+  <circle cx="600" cy="350" r="9" fill="#FEF08A" stroke="#FFFFFF" stroke-width="2.5"/>
+  <g transform="translate(72, 68)">
+    <rect width="230" height="34" rx="17" fill="#C084FC" fill-opacity="0.16" stroke="#C084FC" stroke-opacity="0.45"/>
+    <text x="115" y="22" text-anchor="middle" fill="#F3E8FF" font-family="monospace" font-size="13" letter-spacing="2">KNN · K = 5</text>
+  </g>
+</svg>
