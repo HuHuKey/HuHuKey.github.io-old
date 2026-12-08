@@ -37,6 +37,11 @@ body {
               #0E131C;
 }
 
+/* Automatically prefer hero-banner.jpg when uploaded, gracefully falling back to hero-banner.svg */
+#page-header.full_page {
+  background-image: url('/img/hero-banner.jpg'), url('/img/hero-banner.svg') !important;
+}
+
 #page-header.full_page::before {
   background-color: rgba(10, 16, 28, 0.28) !important;
 }
