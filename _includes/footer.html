@@ -1,5 +1,20 @@
-{% include svg-icons.html %}
-
-{% if site.footer-text %}
-<p>{{ site.footer-text }}</p>
-{% endif %}
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-colophon">
+      {% if site.footer-text %}
+        <span class="footer-copy">{{ site.footer-text }}</span>
+      {% endif %}
+      <span class="footer-sep" aria-hidden="true">·</span>
+      <span id="busuanzi_container_site_pv" class="footer-stat" style="display:none;">
+        Views <strong id="busuanzi_value_site_pv"></strong>
+      </span>
+      <span id="busuanzi_container_site_uv" class="footer-stat" style="display:none;">
+        · Visitors <strong id="busuanzi_value_site_uv"></strong>
+      </span>
+    </div>
+    <div class="footer-social">
+      {% include svg-icons.html %}
+    </div>
+  </div>
+</footer>
+<script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>

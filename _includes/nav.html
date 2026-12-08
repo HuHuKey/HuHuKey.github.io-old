@@ -1,30 +1,38 @@
-<div class="wrapper-sidebar">
-  <header class="sidebar clearfix">
-    <div class="site-info">
+<header class="site-header">
+  <div class="header-inner">
+    <a href="{{ site.baseurl }}/" class="site-brand">
       {% if site.avatar %}
-        <a href="{{ site.baseurl }}/" class="site-avatar"><img src="{{ site.avatar }}" /></a>
-      {% endif %} 
-      <h1 class="site-name"><a href="{{ site.baseurl }}/">{{ site.name }}</a></h1>
-      <p class="site-description">{{ site.description }}</p>
-    </div>
-    <!--<script>src = "{{site.baseurl}}/js/setting.js"</script>-->
-  </header>
-
-  <div class="navlist">
-    <nav>
-      {% for nav in site.navigation %}
-      {% if nav.url contains 'http://' or nav.url contains 'https://' %}
-      <a href="{{ nav.url }}">{{ nav.name }}</a>
-      {% else %}
-      <a href="{{ site.baseurl }}{{ nav.url }}">{{ nav.name }}</a>
+        <img src="{{ site.baseurl }}{{ site.avatar }}" alt="{{ site.name }}" class="brand-avatar" />
       {% endif %}
-      {% endfor %}
-    </nav>
-  </div>
+      <span class="brand-title">{{ site.name }}</span>
+    </a>
 
-  <div class="wrapper-footer-desktop">
-    <footer class="footer">
-      {% include footer.html %}
-    </footer>
+    <div class="header-right">
+      <nav class="site-nav" aria-label="主导航">
+        {% for nav in site.navigation %}
+          {% assign is_active = false %}
+          {% if nav.url == '/' and page.url == '/' %}
+            {% assign is_active = true %}
+          {% elsif nav.url != '/' and page.url contains nav.url %}
+            {% assign is_active = true %}
+          {% endif %}
+          {% if nav.url contains 'http://' or nav.url contains 'https://' %}
+            <a href="{{ nav.url }}" class="nav-link">{{ nav.name }}</a>
+          {% else %}
+            <a href="{{ site.baseurl }}{{ nav.url }}" class="nav-link{% if is_active %} is-active{% endif %}">{{ nav.name }}</a>
+          {% endif %}
+        {% endfor %}
+      </nav>
+
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="切换深浅色主题" title="切换深浅色模式">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+    </div>
   </div>
-</div>
+</header>

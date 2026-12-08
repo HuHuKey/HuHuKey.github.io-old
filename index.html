@@ -1,105 +1,96 @@
 ---
 layout: default
 ---
-<div class="search-container">
-  <input type="text" id="search-input" placeholder="search blog posts..." style="width: 90%;
-    height: 35px;
-    color: #333;
-    background-color: rgba(227,231,236,.2);
-    line-height: 35px;
-    margin-top: 20px;
-    padding:10px 16px;
-    border: 1px solid #c0c0c0;
-    font-size: 16px;
-    font-weight: bold;
-    border-radius: 17px;
-    outline: none;
-    box-sizing: border-box;
-    box-shadow: inset 0 1px 1px rgba(0,0,0,.075), 0 0 8px rgba(102,175,233,.6);">
-  <ul id="results-container"></ul>
-</div>
 
-<!--script src="https://unpkg.com/simple-jekyll-search/dest/simple-jekyll-search.min.js"></script-->
+<section class="editorial-masthead">
+  <div class="masthead-eyebrow">TECHNICAL JOURNAL · EST. 2024</div>
+  <h1 class="masthead-title">{{ site.name }}</h1>
+  <p class="masthead-subtitle">{{ site.description }}</p>
+
+  <div class="search-box">
+    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="11" cy="11" r="7"></circle>
+      <path d="m20 20-3.5-3.5"></path>
+    </svg>
+    <input type="text" id="search-input" class="search-input" placeholder="搜索文章标题或标签…" autocomplete="off" aria-label="搜索博客文章" />
+    <kbd class="search-kbd">/</kbd>
+    <ul id="results-container" class="search-results"></ul>
+  </div>
+</section>
+
+<section class="post-feed" aria-label="文章列表">
+  <div class="feed-header">
+    <span class="feed-label">最新文章</span>
+    <span class="feed-count">{{ site.posts.size }} 篇</span>
+  </div>
+
+  {% if site.posts.size == 0 %}
+    <p class="empty-state">暂无文章。</p>
+  {% endif %}
+
+  <div class="post-list">
+    {% for post in paginator.posts %}
+      {% unless post.draft %}
+        {% assign char_count = post.content | strip_html | strip_newlines | size %}
+        {% assign read_mins = char_count | divided_by: 350 %}
+        {% if read_mins < 1 %}{% assign read_mins = 1 %}{% endif %}
+        <article class="post-item">
+          <div class="post-item-meta">
+            <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time>
+            <span class="meta-dot" aria-hidden="true">·</span>
+            <span>{{ read_mins }} min read</span>
+            {% if post.tags and post.tags.size > 0 %}
+              <span class="meta-dot" aria-hidden="true">·</span>
+              <span class="post-item-tags">
+                {% for tag in post.tags %}
+                  <a href="{{ site.baseurl }}/tags/#{{ tag | uri_escape }}">{{ tag }}</a>{% unless forloop.last %}<span class="tag-sep">/</span>{% endunless %}
+                {% endfor %}
+              </span>
+            {% endif %}
+          </div>
+
+          <h2 class="post-item-title">
+            <a href="{{ site.baseurl }}{{ post.url }}">{{ post.title }}</a>
+          </h2>
+
+          <p class="post-item-excerpt">
+            {{ post.excerpt | strip_html | truncate: 160 }}
+          </p>
+
+          <a href="{{ site.baseurl }}{{ post.url }}" class="read-more">阅读全文 <span aria-hidden="true">→</span></a>
+        </article>
+      {% endunless %}
+    {% endfor %}
+  </div>
+
+  {% if paginator.previous_page or paginator.next_page %}
+    <nav class="list-pagination" aria-label="分页导航">
+      {% if paginator.previous_page %}
+        <a href="{{ site.baseurl }}{{ paginator.previous_page_path }}" class="page-btn">← 上一页</a>
+      {% else %}
+        <span></span>
+      {% endif %}
+      <span class="page-indicator">第 {{ paginator.page }} / {{ paginator.total_pages }} 页</span>
+      {% if paginator.next_page %}
+        <a href="{{ site.baseurl }}{{ paginator.next_page_path }}" class="page-btn">下一页 →</a>
+      {% else %}
+        <span></span>
+      {% endif %}
+    </nav>
+  {% endif %}
+</section>
+
 <script src="{{ site.baseurl }}/js/simple-jekyll-search.min.js"></script>
-
 <script>
-	window.simpleJekyllSearch = new SimpleJekyllSearch({
-	searchInput: document.getElementById('search-input'),
-	resultsContainer: document.getElementById('results-container'),
-	json: '{{ site.baseurl }}/search.json',
-	searchResultTemplate: '<li><a href="{url}?query={query}" title="{desc}">{title}</a></li>',
-	noResultsText: 'No results found',
-	limit: 10,
-	fuzzy: false,
-	exclude: ['Welcome']
-  })
+  if (document.getElementById('search-input')) {
+    window.simpleJekyllSearch = SimpleJekyllSearch({
+      searchInput: document.getElementById('search-input'),
+      resultsContainer: document.getElementById('results-container'),
+      json: '{{ site.baseurl }}/search.json',
+      searchResultTemplate: '<li><a href="{url}"><span class="result-title">{title}</span><span class="result-tags">{tags}</span></a></li>',
+      noResultsText: '<li class="search-empty">未找到匹配的文章</li>',
+      limit: 8,
+      fuzzy: false
+    });
+  }
 </script>
- 
-{% if site.posts.size == 0 %}
-  <h2>No post found</h2>
-{% endif %}
-
-<div class="posts">
-  {% for post in paginator.posts %}
-  {% unless post.draft %}
-    <article class="post">
-      <h1>
-        <a href="{{ site.baseurl }}{{ post.url }}">{{ post.title }}</a>
-      </h1>
-
-      <div class="meta">
-        <span class="date">
-          {{ post.date | date: "%Y-%m-%d" }}
-        </span>
-
-        <ul class="tag">
-          {% for tag in post.tags %}
-          <li>
-            <a href="{{ site.url }}{{ site.baseurl }}/tags#{{ tag }}">
-              {{ tag }}
-            </a>
-          </li>
-          {% endfor %}
-        </ul>
-      </div>
-
-      <div class="entry">
-        {{ post.excerpt | truncate: 200 }}
-      </div>
-
-      <a href="{{ site.baseurl }}{{ post.url }}" class="read-more">Read More</a>
-    </article>
-  {% endunless %}
-  {% endfor %}
-</div>
-
-<div class="pagination">
-  {% if paginator.previous_page %}
-    <span class="prev">
-      <a href="{{ site.baseurl }}{{ paginator.previous_page_path }}" class="prev">
-        ← 上一页
-      </a>
-    </span>
-  {% endif %}
-  {% if paginator.next_page %}
-    <span class="next">
-      <a href="{{ site.baseurl}}{{ paginator.next_page_path }}" class="next">
-        下一页 →
-      </a>
-    </span>
-  {% endif %}
-</div>
-
-<!--不算子网站访客统计-->
-<script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js">
-</script>
-<!-- pv的方式，单个用户连续点击n篇文章，记录n次访问量 -->
-<div align="center">
-	<span id="busuanzi_container_site_pv" style="font-family:Consolas;color:Silver;font-size:12px;">
-		View:<span id="busuanzi_value_site_pv" style="font-family:Consolas;color:Silver;font-size:12px;"></span>
-	</span>
-	<!-- uv的方式，单个用户连续点击n篇文章，只记录1次访客数 -->
-	<span id="busuanzi_container_site_uv" style="font-family:Consolas;color:Silver;font-size:12px;">
-		User:<span id="busuanzi_value_site_uv" style="font-family:Consolas;color:Silver;font-size:12px;"></span>
-	</span>
-</div>

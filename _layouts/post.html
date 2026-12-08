@@ -2,49 +2,64 @@
 layout: default
 ---
 
-<article class="posts">
-  
-  <h1>{{ page.title }}</h1>
+{% assign char_count = content | strip_html | strip_newlines | size %}
+{% assign read_mins = char_count | divided_by: 350 %}
+{% if read_mins < 1 %}{% assign read_mins = 1 %}{% endif %}
 
-  <div clsss="meta">
-    <span class="date">
-      {{ page.date | date: "%Y-%m-%d" }}
-    </span>
+<div class="post-layout">
+  <article class="post-article">
+    <header class="post-header">
+      {% if page.tags and page.tags.size > 0 %}
+        <div class="post-tags-top">
+          {% for tag in page.tags %}
+            <a href="{{ site.baseurl }}/tags/#{{ tag | uri_escape }}" class="tag-pill">{{ tag }}</a>
+          {% endfor %}
+        </div>
+      {% endif %}
 
-    <ul class="tag">
-      {% for tag in page.tags %}
-      <li>
-        <a href="{{ site.url }}{{ site.baseurl }}/tags#{{ tag }}">
-          {{ tag }}
+      <h1 class="post-title">{{ page.title }}</h1>
+
+      <div class="post-meta">
+        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y 年 %m 月 %d 日" }}</time>
+        {% if page.author %}
+          <span class="meta-dot" aria-hidden="true">·</span>
+          <span>{{ page.author }}</span>
+        {% endif %}
+        <span class="meta-dot" aria-hidden="true">·</span>
+        <span>约 {{ read_mins }} 分钟阅读</span>
+      </div>
+    </header>
+
+    <div class="prose post-content" id="post-content">
+      {{ content }}
+    </div>
+
+    <nav class="post-pagination" aria-label="文章导航">
+      {% if page.previous.url %}
+        <a href="{{ site.baseurl }}{{ page.previous.url }}" class="pager-card pager-prev">
+          <span class="pager-label">← 上一篇</span>
+          <span class="pager-title">{{ page.previous.title }}</span>
         </a>
-      </li>
-      {% endfor %}
-    </ul>
-  </div>
+      {% else %}
+        <div class="pager-spacer"></div>
+      {% endif %}
 
-  
+      {% if page.next.url %}
+        <a href="{{ site.baseurl }}{{ page.next.url }}" class="pager-card pager-next">
+          <span class="pager-label">下一篇 →</span>
+          <span class="pager-title">{{ page.next.title }}</span>
+        </a>
+      {% endif %}
+    </nav>
 
-  <div class="entry">
-    {{ content }}
-  </div>
+    {% include disqus.html %}
+    {% include gitalk.html %}
+  </article>
 
-  {% include disqus.html %}
-  {% include gitalk.html %}
-</article>
-
-<div class="pagination">
-  {% if page.previous.url %}
-    <span class="prev" >
-      <a href="{{ site.url }}{{ site.baseurl }}{{ page.previous.url }}">
-        ← 上一篇
-      </a>
-    </span>
-  {% endif %}
-  {% if page.next.url %}
-    <span class="next" >
-      <a href="{{ site.url }}{{ site.baseurl }}{{ page.next.url }}">
-        下一篇 →
-      </a>
-    </span>
-  {% endif %}
+  <aside class="post-toc-rail" id="post-toc-rail" aria-label="文章目录">
+    <div class="toc-sticky">
+      <div class="toc-heading">目录</div>
+      <nav class="toc-nav" id="auto-toc"></nav>
+    </div>
+  </aside>
 </div>

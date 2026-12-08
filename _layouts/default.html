@@ -1,35 +1,17 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-CN">
   {% include head.html %}
   <body>
-  <script src="{{ site.baseurl }}/js/backgroud-line.js"></script>
+    <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
     {% include nav.html %}
 
-    {% if page.toc==true %}
-      <aside class="toc">
-        {% include toc.html html=content %}
-      </aside>
-    {% endif %}
+    <main id="main" role="main" class="site-main">
+      {{ content }}
+    </main>
 
-    <div id="main" role="main" class="wrapper-content">
-      <div class="container">
-        {{ content }}
-      </div>
-    </div>
+    {% include footer.html %}
 
+    <script src="{{ site.baseurl }}/js/theme.js"></script>
     {% include analytics.html %}
   </body>
-
-  {% if page.toc==true %}
-  <script>
-    document.getElementById("main").classList.add("withtoc");
-  </script>
-  {% endif %}
-
-  <div class="wrapper-footer-mobile">
-    <footer class="footer">
-      {% include footer.html %}
-    </footer>
-
-
 </html>

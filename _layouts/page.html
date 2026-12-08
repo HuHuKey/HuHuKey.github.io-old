@@ -2,11 +2,13 @@
 layout: default
 ---
 
-<article class="page">
+<article class="page-article">
+  <header class="page-header">
+    <span class="eyebrow">PAGE</span>
+    <h1 class="page-title">{{ page.title }}</h1>
+  </header>
 
-  <h1>{{ page.title }}</h1>
-
-  <div class="entry">
+  <div class="prose page-content">
     {{ content }}
   </div>
 </article>
