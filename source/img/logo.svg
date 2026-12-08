@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title-logo">
+  <title id="title-logo">HuHuKey's Blog — Phase Horizon Logo</title>
+  <defs>
+    <linearGradient id="twilight-dome" x1="28" y1="36" x2="228" y2="148" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3F69A8"/>
+      <stop offset="55%" stop-color="#6B96D1"/>
+      <stop offset="100%" stop-color="#9BBCE8"/>
+    </linearGradient>
+    <linearGradient id="brass-wave" x1="32" y1="132" x2="224" y2="224" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#C9923E"/>
+      <stop offset="55%" stop-color="#E2B86B"/>
+      <stop offset="100%" stop-color="#F2D79B"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#twilight-dome)" fill-rule="evenodd" d="
+    M 28 134
+    A 100 100 0 0 1 228 122
+    C 192 152 154 156 128 130
+    C 102 104 64 106 28 134
+    Z
+    M 152 58
+    A 18 18 0 1 0 152 94
+    A 18 18 0 1 0 152 58
+    Z
+  "/>
+  <path fill="url(#brass-wave)" d="
+    M 32 156
+    C 68 128 104 128 130 154
+    C 156 180 192 178 224 148
+    A 100 100 0 0 1 32 156
+    Z
+  "/>
+</svg>

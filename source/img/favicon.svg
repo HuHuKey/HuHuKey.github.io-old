@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title-fav">
+  <title id="title-fav">HuHuKey's Blog — Favicon</title>
+  <defs>
+    <linearGradient id="tile-bg" x1="0" y1="0" x2="256" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#141D2E"/>
+      <stop offset="100%" stop-color="#0B101A"/>
+    </linearGradient>
+    <linearGradient id="twilight-dome" x1="48" y1="54" x2="208" y2="144" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4A77B8"/>
+      <stop offset="55%" stop-color="#7BA4DC"/>
+      <stop offset="100%" stop-color="#AFCBF0"/>
+    </linearGradient>
+    <linearGradient id="brass-wave" x1="52" y1="130" x2="204" y2="208" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#CC9642"/>
+      <stop offset="55%" stop-color="#E5BC70"/>
+      <stop offset="100%" stop-color="#F6DCA4"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="256" height="256" rx="56" fill="url(#tile-bg)"/>
+  <g transform="translate(25.6, 25.6) scale(0.8)">
+    <path fill="url(#twilight-dome)" fill-rule="evenodd" d="
+      M 28 134
+      A 100 100 0 0 1 228 122
+      C 192 152 154 156 128 130
+      C 102 104 64 106 28 134
+      Z
+      M 152 58
+      A 18 18 0 1 0 152 94
+      A 18 18 0 1 0 152 58
+      Z
+    "/>
+    <path fill="url(#brass-wave)" d="
+      M 32 156
+      C 68 128 104 128 130 154
+      C 156 180 192 178 224 148
+      A 100 100 0 0 1 32 156
+      Z
+    "/>
+  </g>
+</svg>

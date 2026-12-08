@@ -1,7 +1,7 @@
 # Butterfly Theme Configuration — Customized for HuHuKey (Quant × RL × AI Agents)
 
 nav:
-  logo:
+  logo: /img/logo.svg
   display_title: true
   fixed: true
 
@@ -25,7 +25,7 @@ social:
   fab fa-github: https://github.com/HuHuKey || GitHub || '#82a6d8'
   fas fa-envelope: mailto:1115152676@qq.com || Email || '#e2b86b'
 
-favicon: /img/favicon.ico
+favicon: /img/favicon.svg
 avatar:
   img: /img/avatar.webp
   effect: false
