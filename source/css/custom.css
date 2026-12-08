@@ -85,6 +85,33 @@ body {
   box-shadow: 0 14px 36px rgba(10, 15, 28, 0.14) !important;
 }
 
+/* Replace Butterfly's default 360deg avatar spin with a gentle floating effect */
+@keyframes avatarFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.avatar-img {
+  overflow: visible !important;
+}
+
+.avatar-img img {
+  border-radius: 50%;
+  animation: avatarFloat 3.6s ease-in-out infinite;
+  box-shadow: 0 8px 22px rgba(10, 15, 28, 0.24);
+  transition: transform 0.3s ease, box-shadow 0.3s ease !important;
+}
+
+.avatar-img img:hover {
+  animation-play-state: paused;
+  transform: translateY(-6px) scale(1.04) !important;
+  box-shadow: 0 14px 28px rgba(91, 125, 177, 0.32), 0 0 0 3px rgba(226, 184, 107, 0.35);
+}
+
 .research-radar {
   display: flex;
   flex-direction: column;
