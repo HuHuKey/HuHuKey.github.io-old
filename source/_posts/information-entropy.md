@@ -8,8 +8,6 @@ tags:
   - 评价问题
   - 信息熵
 katex: true
-cover: /img/cover-entropy.svg
-top_img: /img/cover-entropy.svg
 description: Claude Shannon 信息熵理论公式推导，以及在决策树信息增益与熵权法中的核心应用。
 ---
 

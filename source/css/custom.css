@@ -1,23 +1,24 @@
 /* ==========================================================
-   HuHuKey Custom Glassmorphism & Quant/RL Editorial Styling
+   HuHuKey Custom Quiet Twilight & Brass Study Theme Styling
    ========================================================== */
 
 :root {
   --global-font-size: 15px;
   --font-family: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
   --code-font: "JetBrains Mono", Consolas, Menlo, monospace;
-  --hk-violet: #7C5CFF;
-  --hk-lavender: #A78BFA;
-  --hk-gold: #E5C07B;
-  --hk-glass-bg: rgba(255, 255, 255, 0.84);
-  --hk-glass-border: rgba(124, 92, 255, 0.14);
+  --hk-accent: #5B7DB1;
+  --hk-gold: #D6A756;
+  --hk-glass-bg: rgba(255, 255, 255, 0.88);
+  --hk-glass-border: rgba(91, 125, 177, 0.14);
 }
 
 [data-theme="dark"] {
-  --hk-glass-bg: rgba(18, 21, 33, 0.80);
-  --hk-glass-border: rgba(167, 139, 250, 0.18);
-  --global-bg: #0B0D14;
-  --card-bg: rgba(18, 21, 33, 0.82);
+  --hk-accent: #82A6D8;
+  --hk-gold: #E2B86B;
+  --hk-glass-bg: rgba(20, 25, 36, 0.84);
+  --hk-glass-border: rgba(130, 166, 216, 0.15);
+  --global-bg: #0E131C;
+  --card-bg: rgba(20, 25, 36, 0.86);
 }
 
 body {
@@ -25,27 +26,31 @@ body {
 }
 
 #web_bg {
-  background: radial-gradient(circle at 12% 10%, rgba(124, 92, 255, 0.08), transparent 36%),
-              radial-gradient(circle at 88% 18%, rgba(229, 192, 123, 0.09), transparent 34%),
-              #F6F7FB;
+  background: radial-gradient(circle at 12% 8%, rgba(91, 125, 177, 0.08), transparent 40%),
+              radial-gradient(circle at 88% 18%, rgba(214, 167, 86, 0.08), transparent 36%),
+              #F5F7FA;
 }
 
 [data-theme="dark"] #web_bg {
-  background: radial-gradient(circle at 15% 10%, rgba(124, 92, 255, 0.16), transparent 40%),
-              radial-gradient(circle at 85% 22%, rgba(229, 192, 123, 0.10), transparent 38%),
-              #0B0D14;
+  background: radial-gradient(circle at 14% 10%, rgba(71, 108, 162, 0.16), transparent 44%),
+              radial-gradient(circle at 86% 20%, rgba(214, 167, 86, 0.09), transparent 38%),
+              #0E131C;
+}
+
+#page-header.full_page::before {
+  background-color: rgba(10, 16, 28, 0.28) !important;
 }
 
 #page-header.full_page #site-title {
   font-weight: 700;
   letter-spacing: -0.02em;
-  text-shadow: 0 8px 32px rgba(10, 12, 24, 0.55);
+  text-shadow: 0 6px 28px rgba(8, 12, 22, 0.52);
 }
 
 #page-header.full_page #site-subtitle {
   font-family: var(--code-font);
-  font-size: 1.08rem;
-  color: rgba(240, 238, 252, 0.92);
+  font-size: 1.05rem;
+  color: rgba(241, 245, 249, 0.92);
   letter-spacing: 0.02em;
 }
 
@@ -54,7 +59,7 @@ body {
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--hk-glass-border);
-  box-shadow: 0 4px 20px rgba(15, 18, 35, 0.06);
+  box-shadow: 0 4px 20px rgba(10, 15, 28, 0.06);
 }
 
 #recent-posts .recent-post-item,
@@ -65,14 +70,14 @@ body {
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--hk-glass-border);
   border-radius: 16px !important;
-  box-shadow: 0 8px 28px rgba(15, 18, 35, 0.05) !important;
+  box-shadow: 0 8px 28px rgba(10, 15, 28, 0.06) !important;
   transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
 #recent-posts .recent-post-item:hover {
   transform: translateY(-3px);
-  border-color: rgba(124, 92, 255, 0.35);
-  box-shadow: 0 14px 36px rgba(124, 92, 255, 0.12) !important;
+  border-color: rgba(130, 166, 216, 0.36);
+  box-shadow: 0 14px 36px rgba(10, 15, 28, 0.14) !important;
 }
 
 .research-radar {
@@ -86,7 +91,7 @@ body {
   font-family: var(--code-font);
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--hk-violet);
+  color: var(--hk-accent);
   font-weight: 600;
 }
 
@@ -100,8 +105,8 @@ body {
   font-size: 0.75rem;
   padding: 3px 10px;
   border-radius: 999px;
-  background: rgba(124, 92, 255, 0.10);
-  border: 1px solid rgba(124, 92, 255, 0.22);
+  background: rgba(91, 125, 177, 0.12);
+  border: 1px solid rgba(91, 125, 177, 0.24);
   color: inherit;
   font-family: var(--code-font);
 }
@@ -112,7 +117,7 @@ body {
   margin-top: 4px;
   font-size: 0.82rem;
   font-weight: 600;
-  color: var(--hk-violet) !important;
+  color: var(--hk-accent) !important;
 }
 
 .radar-link:hover {
@@ -124,9 +129,9 @@ code, pre {
 }
 
 #footer {
-  background: linear-gradient(135deg, #0E101C 0%, #191730 55%, #121524 100%) !important;
+  background: linear-gradient(135deg, #0E1420 0%, #172336 55%, #111827 100%) !important;
 }
 
 #footer::before {
-  background-color: rgba(10, 12, 22, 0.35) !important;
+  background-color: rgba(10, 14, 24, 0.35) !important;
 }

@@ -8,8 +8,6 @@ tags:
   - 机器学习
   - 监督学习
 katex: true
-cover: /img/cover-knn.svg
-top_img: /img/cover-knn.svg
 description: 梳理 KNN 邻近分类算法的核心特点、适用场景（多分类与稀有事件）及优缺点分析。
 ---
 

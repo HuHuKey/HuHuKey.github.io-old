@@ -6,8 +6,6 @@ categories:
 tags:
   - Git
   - 工具
-cover: /img/cover-git.svg
-top_img: /img/cover-git.svg
 description: 整理 Git 日常高频工作流命令：查看帮助、暂存、提交与推送至 GitHub。
 ---
 
